@@ -1,0 +1,23 @@
+# Customer churn and retention analytics
+Independent AI-assisted portfolio project for a fictional subscription business. Synthetic customer features represent observations before a future churn event; the goal is to identify retention outreach candidates and quantify model discrimination.
+
+```mermaid
+flowchart LR
+ A[Synthetic customer snapshot] --> B[Stratified train/holdout]
+ B --> C[Train-only standardization and logistic model]
+ C --> D[Untouched holdout probabilities]
+ D --> E[Evaluation]
+ D --> F[Ranked outreach candidates]
+```
+## Run
+```bash
+python -m pip install -r requirements.txt
+python churn.py
+python -m unittest -v
+```
+Outputs include the generated synthetic dataset, holdout-only risk scores and JSON metrics (ROC AUC, average precision, confusion matrix, precision, recall and top-quintile churn rate). Model coefficients are standardized log-odds associations, not causal effects.
+
+No customer data or employer information is used. The feature/label relationship is deliberately simulated, so model performance is not evidence of real-world accuracy. A fixed 0.5 threshold is used for descriptive classification; real retention interventions require cost/benefit threshold selection on a separate validation set, calibration, time-based validation, fairness/privacy checks, and randomized experiments. The top quintile is ranked for a hypothetical budget, not a recommendation to contact real customers.
+
+## Verified local example
+With 1,500 generated customers (1,125 train; 375 independent holdout), ROC AUC was 0.877 and average precision was 0.530. The baseline holdout churn rate was 14.9%; the top-ranked 20% had a 46.7% churn rate. At threshold 0.5, recall was only 12.5%, highlighting why a threshold or budget policy must be evaluated rather than assuming accuracy implies utility. See sample_metrics.json. The results are synthetic and should not be interpreted as real-business impact.

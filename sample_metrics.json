@@ -1,0 +1,29 @@
+{
+  "rows": 1500,
+  "train_rows": 1125,
+  "holdout_rows": 375,
+  "holdout_churn_rate": 0.14933333333333335,
+  "roc_auc": 0.8767353336318853,
+  "average_precision": 0.5300786347010853,
+  "precision_at_0_5": 0.7,
+  "recall_at_0_5": 0.125,
+  "confusion_matrix": [
+    [
+      316,
+      3
+    ],
+    [
+      49,
+      7
+    ]
+  ],
+  "standardized_coefficients": {
+    "tenure_months": -0.652812280801221,
+    "monthly_fee": 0.27852029235578313,
+    "support_tickets": 0.5674975647012309,
+    "late_payments": 0.44303267538961866,
+    "weekly_sessions": -0.6890783243910971
+  },
+  "top_quintile_customers": 75,
+  "top_quintile_churn_rate": 0.4666666666666667
+}
