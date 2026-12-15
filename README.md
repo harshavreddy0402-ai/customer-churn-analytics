@@ -1,4 +1,9 @@
 # Customer churn and retention analytics
+
+## Interactive analytics application
+
+Launch the full multi-page workspace with `python3 portal.py`, then open http://127.0.0.1:8767. Install `requirements.txt` first. See [PORTAL.md](PORTAL.md) for setup, data sources, and controls.
+
 Independent AI-assisted portfolio project for a fictional subscription business. Synthetic customer features represent observations before a future churn event; the goal is to identify retention outreach candidates and quantify model discrimination.
 
 ```mermaid
