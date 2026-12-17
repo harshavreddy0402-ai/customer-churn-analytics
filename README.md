@@ -1,4 +1,21 @@
 # Customer churn and retention analytics
+ 
+## Investigate record quality
+
+Install the dependencies in `requirements.txt` first. Run `python3 portal.py` and open [Key audit](http://127.0.0.1:8767/?page=audit).
+The audit checks **customer_id** in the customers snapshot, not the entire upstream history.
+Open **Replay lab** to compare a retry, a conflicting update and an incomplete key without changing source data.
+Run `python3 -m unittest test_key_audit` to verify the rules.
+
+```mermaid
+flowchart LR
+    A[customers snapshot] --> B{Complete key?}
+    B -->|No| C[Missing key]
+    B -->|Yes| D{Seen before?}
+    D -->|No| E[Keep reference]
+    D -->|Yes| F[Compare fields]
+    F --> G[Replay or conflict]
+```
 
 ## Interactive analytics application
 
