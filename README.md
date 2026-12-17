@@ -1,5 +1,11 @@
 # Customer churn and retention analytics
- 
+
+## Retention capacity
+
+Open [Retention capacity](http://127.0.0.1:8767/?page=analysis) after starting the portal below.
+Compare outreach budgets on holdout scores. Captured churn is historical coverage, not proof of prevented churn. Budgets round down to whole customers, with a minimum of one for nonempty samples. The chart summarizes the snapshot; filters narrow the table and CSV export.
+Run `python3 -m unittest test_decisions test_key_audit` for regression checks.
+
 ## Investigate record quality
 
 Install the dependencies in `requirements.txt` first. Run `python3 portal.py` and open [Key audit](http://127.0.0.1:8767/?page=audit).

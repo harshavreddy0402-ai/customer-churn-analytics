@@ -144,6 +144,32 @@ def inspect_keys(rows, keys):
     return issues
 
 
+
+def decision_rows(rows):
+    # Use a deterministic tie-break so repeated exports target the same customers.
+    ranked = sorted(rows, key=lambda r: (-float(r["risk"]), str(r["customer_id"])))
+    total = sum(int(r["actual"]) for r in ranked)
+    for budget in (5, 10, 20, 30, 50, 100):
+        if not ranked:
+            return
+        n = max(1, len(ranked)*budget//100)
+        hits = sum(int(r["actual"]) for r in ranked[:n])
+        yield dict(budget=f"{budget}%", contacted=n, captured=hits, false_positives=n-hits,
+                   precision=pct(hits,n), recall=pct(hits,total),
+                   lift=round(hits*len(ranked)/(n*total), 2) if total else None)
+
+
+def add_analysis(app):
+    pages = app["pages"]
+    decisions = list(decision_rows(pages["risk"]["rows"]))
+    pages["analysis"] = page("Retention capacity",
+        "Compare outreach budgets on holdout scores. Captured churn is historical coverage, not proof of prevented churn.", rows=decisions, filters=["budget"],
+        charts=[chart("captured by budget (up to 15 groups)",
+                      agg(decisions, "budget", "captured"), "number")])
+
+    return app
+
+
 def add_audit(app, source, keys):
     pages = app["pages"]
     dataset = pages[source]
@@ -172,7 +198,7 @@ def add_audit(app, source, keys):
 def main():
     ap=argparse.ArgumentParser(description=__doc__);ap.add_argument("--port",type=int,default=PORT)
     if "configure_args" in globals():configure_args(ap)
-    args=ap.parse_args();app=add_audit(load_project(args), "customers", ["customer_id"])
+    args=ap.parse_args();app=add_audit(add_analysis(load_project(args)), "customers", ["customer_id"])
     server=ThreadingHTTPServer(("127.0.0.1",args.port),handler(app))
     print(f'{app["name"]}: http://127.0.0.1:{args.port}',flush=True)
     try:server.serve_forever()
